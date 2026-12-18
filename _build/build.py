@@ -377,7 +377,10 @@ def cards(s):
         example = f'<p class="card-example">{e(c["example"])}</p>' if c.get("example") else ""
         dl = ('<dl class="card-dl">' + "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in c["dl"]) + "</dl>") if c.get("dl") else ""
         rule = "".join(f'<p class="rule-step"><span class="ui-tag">{e(k)}</span>{e(v)}</p>' for k, v in c.get("rule", []))
-        text = f'<p>{c["text"]}</p>' if c.get("text") else ""
+        body = c.get("text", "")
+        if href:  # a whole-card link can't contain links (nested <a> splits the card), so keep only the words
+            body = re.sub(r"</?a\b[^>]*>", "", body)
+        text = f'<p>{body}</p>' if body else ""
         items.append(f'<{tag} class="card capability{" card--link" if href else ""}"{href}{accent}>{top}'
                      f'{h3}{meta}{quote}{text}{rule}{example}{dl}{demo}{more}</{tag}>')
     return f'<div class="grid-{cols}">{"".join(items)}</div>'
@@ -524,7 +527,7 @@ def section(s):
         body += f'<p class="section-foot">{s["foot"]}</p>'
     if s.get("after"):
         body += RENDER[s["after"]["type"]](s["after"])
-    return f'<section class="section{" section--tight" if s.get("tight") else ""}"{sid}><div class="container">{section_head(s)}{body}</div></section>'
+    return f'<section class="section{" section--tight" if s.get("tight") else ""}{" section--faq" if kind == "faq" else ""}"{sid}><div class="container">{section_head(s)}{body}</div></section>'
 
 
 def cta_band(c):
