@@ -559,7 +559,7 @@ def pages():
                  {"title": "Admin Oversight", "text": "One place to see sessions, cost and policy activity, and to change a rule that applies to the next task.", "href": "/product/admin", "more": "See the admin dashboard"},
                  {"title": "Hundreds of Models", "text": "Frontier and open models behind one interface, so you can switch suppliers without retraining your team.", "href": "/models", "more": "See supported models"},
                  {"title": "Local and Offline", "text": "Keep sensitive work on your own machines when policy calls for it.", "href": "/security", "more": "See security"},
-                 {"title": "Multi-Agent, Side by Side", "text": "Run several models or agents at once and compare results, with policy applied to each.", "href": "/product/agents", "more": "See Agent mode"}]},
+                 {"title": "Multi-Agent, Side by Side", "text": "Agent orchestration with roles, caps and approval tiers: run several models or agents at once, with policy applied to each.", "href": "/product/agents", "more": "See agent orchestration"}]},
             {"type": "chips", "eyebrow": "Who It's For", "h2": "Teams Where Someone Has to Answer for AI Use",
              "lede": 'Multi-user organizations with a compliance duty, client confidentiality, or a growing AI bill. <a href="/solutions">See all solutions</a>.',
              "items": [("Multi-Location Healthcare", "/industries/dental-groups"), ("Property Management", "/industries/property-management"),
@@ -690,9 +690,9 @@ def pages():
         "product-builder", h1_accent="Plan First"))
 
     P.append(feature_page(
-        "/product/agents", "Agent Mode", "AI Agents That Work Together, With Rules",
-        "Agent mode gets work done in other systems through connectors, by approval tier and always capped. Crews run several AI agents as one governed session.",
-        "Agent Mode", "AI Agents That Act,", "You want something done or watched in other systems. Agent mode acts through connectors by approval tier, always runs under a hard cap, and ends when the goal is met, the cap is hit or you stop it.",
+        "/product/agents", "Agent Mode", "AI Agent Orchestration With Caps and Approvals",
+        "AI agent orchestration for teams: agents act through connectors by approval tier, always capped, and crews run multi-agent work as one governed session.",
+        "Agent Orchestration", "AI Agents That Act,", "Agent orchestration without the risk. You want something done or watched in other systems. Agent mode acts through connectors by approval tier, always runs under a hard cap, and ends when the goal is met, the cap is hit or you stop it.",
         [
             {"title": "Acts Through Connectors, by Tier", "text": "Agents work in your other systems through connectors with the least authority they need. Every action carries an approval tier.",
              "visual": [("pill", "Agent · Always capped"), ("note", "Watch Manila-route latency. If it stays above 200 ms, open a task and email the carrier."), ("kv", "Authority", "Connectors, by tier"), ("kv", "Ends when", "Goal met, cap hit, or stopped")]},
@@ -706,7 +706,9 @@ def pages():
         [{"title": "Chat Mode", "text": "An answer, a draft or a thinking partner.", "href": "/product/chat", "more": "See Chat Mode"},
          {"title": "Builder Mode", "text": "A finished thing, planned first.", "href": "/product/builder", "more": "See Builder Mode"},
          {"title": "RenOS for IT", "text": "AI system administration without the sprawl.", "href": "/teams/it", "more": "See the IT page"}],
-        [("What is an AI agent in RenOS?", "An agent is an AI worker that does or watches something in your other systems, through connectors, under an approval tier and a hard cap."),
+        [("What is AI agent orchestration?", 'Coordinating one or more AI agents toward a goal: who does which step, with what authority, under which limits. RenOS orchestrates agents under policy, approval tiers and hard caps, and records every step. For the routing side, read <a href="/token-routing">token routing explained</a>.'),
+         ("What is multi-agent orchestration?", "Several agents with named roles working on one objective, such as a planner, executors and a verifier. In RenOS this is a crew, and it runs as one governed session."),
+         ("What is an AI agent in RenOS?", "An agent is an AI worker that does or watches something in your other systems, through connectors, under an approval tier and a hard cap."),
          ("Can AI agents work together?", "Yes. A crew runs several agents with named roles on one objective, as one governed session, and every handoff is recorded."),
          ("Who checks the agents' work?", "Reviewers never grade their own work. An independent verifier checks rules, and Tier-3 actions always wait for a human."),
          ("Can an agent run up a big bill?", "No. Agent tasks and crews always carry a hard ceiling, and the run stops when it reaches it.")],
@@ -737,8 +739,8 @@ def pages():
         "product-routing", h1_accent="Your Rules Decide Which.", hero_visual="task"))
 
     P.append(feature_page(
-        "/product/audit-trail", "Audit Trail", "AI Audit Trail for Every Agent and Model",
-        "The RenOS AI audit trail records every task: user, model, policy, output and overrides, readable by a non-technical reviewer and exportable. Book a pilot.",
+        "/product/audit-trail", "Audit Trail", "AI Audit Trail: Be Ready for Any AI Audit",
+        "The RenOS AI audit trail records every task: user, model, policy, output and overrides, so an AI audit takes minutes, not interviews. Exportable.",
         "Audit Trail", "An AI Audit Trail Your Admin", "AI and audit don't usually mix well. RenOS writes an audit entry for every task automatically, in language a reviewer can follow without help.",
         [
             {"title": "What Each Entry Holds", "text": "The user, the task, the model or models used, the policy applied, the output reference and any overrides.",
@@ -755,6 +757,8 @@ def pages():
          {"title": "RenOS for Compliance", "text": "Evidence without interviews.", "href": "/teams/compliance", "more": "See the compliance page"}],
         [("Is the audit trail automatic?", "Yes. Every task writes an entry with no extra step for the person doing the work."),
          ("How long are audit logs kept?", "Pro keeps 90 days. Enterprise keeps one year or more, with export."),
+         ("What is an AI audit?", "A review of how an organization uses AI: which tools and models are in use, what data they saw, which rules applied and who approved what. The audit trail gives an auditor that evidence directly, without interviewing staff."),
+         ("How do we prepare for an AI audit?", 'Know which models are allowed for which data, keep a readable record of every AI task, and show who approved exceptions. RenOS covers all three; see <a href="/governance">AI governance</a>.'),
          ("Can we use AI for audit work itself?", "Yes. Audit teams use RenOS like any team, and their own tasks are logged the same way.")],
         "product-audit-trail", h1_accent="Can Actually Read", hero_visual="audit"))
 
@@ -898,6 +902,8 @@ def pages():
                  {"title": "Approval Tiers", "text": "Every action has a tier. Tier-3 actions need a human before they run, and every override is logged."},
                  {"title": "Budgets and Caps", "text": 'Caps per team and per user with alerts at 50, 80 and 100%. Agent tasks get a hard ceiling. See <a href="/credits">RenOS Credits</a>.'}]}},
             {"type": "faq", "h2": "Governance Questions", "items": [
+                ("What is AI governance?", "AI governance is the set of rules, controls and records that decide how an organization uses AI: which models may see which data, who can do what, how spend is capped, and how every use is recorded so it can be audited."),
+                ("What is an AI governance framework?", 'The written structure behind those rules: policies, roles, approval steps, monitoring and audit. RenOS turns a framework into practice, with <a href="/solutions">industry policy packs</a> you edit, simulate and publish, and an <a href="/product/audit-trail">AI audit trail</a> that shows it working.'),
                 ("What is a governed session?", "One task from request to accepted result: who ran it, on which model, under which policy, with what outcome, written as the work happens."),
                 ("Can a record be changed after the fact?", "Each record is chained to the one before it. Any change breaks the chain and shows up on verification."),
                 ("How are new rules tested?", "Every rule is linted and simulated against the last 30 days of sessions before it's published. Lint and simulation are deterministic; no model grades its own policy."),
