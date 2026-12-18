@@ -36,3 +36,16 @@ openrouter alternatives (480, KD 23), litellm alternative (140, KD 15).
 
 Chinese-language terms (模型路由, 大模型路由, AI网关, API中转, token中转) returned no Google data in HK, TW or SG.
 Mainland China search runs on Baidu, which Semrush does not cover.
+
+## Shadow AI (added for /shadow-ai)
+
+| Keyword | US | KD |
+|---|---|---|
+| shadow ai | 4,400 | 64 |
+| what is shadow ai | 2,400 | 58 |
+| ai acceptable use policy | 480 | 26 |
+| shadow ai meaning | 320 | 52 |
+| shadow ai detection | 210 | 23 |
+| shadow ai risks | 170 | 36 |
+| shadow ai policy / governance / examples / tools | 50 / 50 / 40 / 40 | |
+| shadow ai vs shadow it | 30 | 0 |

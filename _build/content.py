@@ -419,7 +419,8 @@ NAV = [
         ("Learn", [("AI Gateway", "/ai-gateway", "One governed door to every model"),
                    ("LLM Router", "/llm-router", "The right model for each task"),
                    ("Token Routing Explained", "/token-routing", "LLM, semantic and MoE routing"),
-                   ("AI Cost Management", "/ai-cost-management", "Track, cap and cut token spend")]),
+                   ("AI Cost Management", "/ai-cost-management", "Track, cap and cut token spend"),
+                   ("Shadow AI", "/shadow-ai", "Risks, detection and the fix")]),
     ]),
     ("Governance", "/governance"),
     ("Solutions", [
@@ -538,7 +539,7 @@ def pages():
         },
         "sections": [
             {"type": "problems", "sr_h2": "The Problem", "items": [
-                {"title": "Shadow AI", "text": "Staff paste client and patient data into consumer chatbots, with no agreement in place."},
+                {"title": "Shadow AI", "text": "Staff paste client and patient data into consumer chatbots, with no agreement in place.", "href": "/shadow-ai", "more": "What is shadow AI?"},
                 {"title": "Subscription Sprawl", "text": "You pay for several AI tools and can't see how any of them are used."},
                 {"title": "No Answer for the Auditor", "text": "When someone asks what the AI did with that data, nobody can say."}]},
             {"type": "cards", "id": "how-it-works", "eyebrow": "How It Works", "h2": "Governance That Adds No Work for Your Team",
@@ -904,6 +905,7 @@ def pages():
             {"type": "faq", "h2": "Governance Questions", "items": [
                 ("What is AI governance?", "AI governance is the set of rules, controls and records that decide how an organization uses AI: which models may see which data, who can do what, how spend is capped, and how every use is recorded so it can be audited."),
                 ("What is an AI governance framework?", 'The written structure behind those rules: policies, roles, approval steps, monitoring and audit. RenOS turns a framework into practice, with <a href="/solutions">industry policy packs</a> you edit, simulate and publish, and an <a href="/product/audit-trail">AI audit trail</a> that shows it working.'),
+                ("How does AI governance stop shadow AI?", 'By giving people an approved place to use AI, with rules and records built in, so they stop reaching for unapproved tools. Read <a href="/shadow-ai">what shadow AI is and how to prevent it</a>.'),
                 ("What is a governed session?", "One task from request to accepted result: who ran it, on which model, under which policy, with what outcome, written as the work happens."),
                 ("Can a record be changed after the fact?", "Each record is chained to the one before it. Any change breaks the chain and shows up on verification."),
                 ("How are new rules tested?", "Every rule is linted and simulated against the last 30 days of sessions before it's published. Lint and simulation are deterministic; no model grades its own policy."),
@@ -1203,6 +1205,9 @@ def pages():
                 {"title": "What Is an AI Gateway?", "text": "How an AI gateway differs from an API gateway.", "href": "/ai-gateway", "more": "Read more"},
                 {"title": "How to Choose an LLM Router", "text": "Routing strategies and a checklist for teams.", "href": "/llm-router", "more": "Read more"},
                 {"title": "AI Cost Management", "text": "How to reduce LLM costs, with a token cost estimator.", "href": "/ai-cost-management", "more": "Estimate your cost"}]},
+            {"type": "cards", "h2": "AI Risk and Policy", "cols": 2, "items": [
+                {"title": "What Is Shadow AI?", "text": "Examples, risks, detection and an AI acceptable use policy checklist.", "href": "/shadow-ai", "more": "Read the guide"},
+                {"title": "AI Governance", "text": "Rules, records and oversight for AI at work.", "href": "/governance", "more": "See AI governance"}]},
             {"type": "cards", "h2": "Use AI by Team", "items": [
                 {"title": t["name"], "text": t["h1"] + ".", "href": f"/teams/{t['slug']}", "accent": t["accent"], "more": "Read more"} for t in TEAMS]},
             {"type": "chips", "h2": "Use AI by Industry", "items": [(i["name"], f"/industries/{i['slug']}") for i in INDUSTRIES]},
@@ -1276,6 +1281,7 @@ def pages():
         c for c in [
             {"title": "AI Gateway", "text": "One governed door between your team and every model.", "href": "/ai-gateway", "more": "See the AI gateway"},
             {"title": "LLM Router", "text": "How RenOS picks the right model for each task.", "href": "/llm-router", "more": "See LLM routing"},
+            {"title": "Shadow AI", "text": "What it is, the risks, and how to replace it with governed AI.", "href": "/shadow-ai", "more": "Read about shadow AI"},
             {"title": "Token Routing Explained", "text": "LLM, semantic, MoE and fallback routing in plain English.", "href": "/token-routing", "more": "Read the guide"},
             {"title": "AI Cost Management", "text": "Track, cap and cut token spend, with a cost estimator.", "href": "/ai-cost-management", "more": "Estimate your cost"},
         ] if c["href"] != skip][:3]}
@@ -1454,6 +1460,94 @@ def pages():
                 ("How much can routing save?", "It depends on your mix of tasks. Use the estimator above with your own volumes and rates to see the effect of moving routine work to a cheaper model."),
                 ("Can agents run up a large bill?", "Not in RenOS. Agent tasks and crews always carry a hard ceiling, so a runaway job cannot spend your month.")]},
             related_kw("/ai-cost-management"),
+        ],
+        "cta": PILOT_CTA,
+    })
+
+    # ---------------- Shadow AI
+    P.append({
+        "route": "/shadow-ai", "crumb": "Shadow AI",
+        "title": "What Is Shadow AI? Risks, Examples and How to Stop It",
+        "description": "What is shadow AI? The meaning, real examples and risks of staff using unapproved AI tools, how to detect it, and how to replace it with governed AI.",
+        "hero": {"eyebrow": "Shadow AI", "h1": "What Is Shadow AI?", "h1_accent": "And How to Bring It Into the Light.",
+                 "lede": "Your people are already using AI at work. Shadow AI is the part you can't see: unapproved tools, personal accounts and client data pasted into chatbots with no agreement and no record.",
+                 "buttons": [("Book a Pilot", "/pilot"), ("See AI Governance", "/governance", "ghost")],
+                 "visual": {"shot": "shadow-ai", "fallback": [
+                     ("label", "BEFORE · SHADOW AI"), ("kv", "Tools in use", "Unknown"), ("kv", "Client data sent", "Unknown"), ("kv", "Record", "None"),
+                     ("label", "AFTER · RENOS"), ("kv", "Models", "Approved by policy"), ("ok", "Every session logged")]}},
+        "sections": [
+            {"type": "prose", "id": "meaning", "html": """
+<h2>Shadow AI Meaning</h2>
+<p>Shadow AI is any use of artificial intelligence at work that the organization has not approved, cannot see and does not govern. It usually starts with good intentions: someone wants to write faster, summarize a long document or fix a spreadsheet, and a free AI tool is one browser tab away.</p>
+<p>The problem is not that people use AI. It is that nobody can say which tools were used, what data went into them, or what came back out.</p>
+<h3>Common Shadow AI Examples</h3>
+<ul>
+<li>A leasing agent pastes a tenant's application into a consumer chatbot to draft a reply.</li>
+<li>A front desk team uses a personal AI account to summarize patient notes.</li>
+<li>A salesperson uploads a client contract to an AI tool to pull out renewal dates.</li>
+<li>A developer sends internal code to a public model to debug it.</li>
+<li>A manager installs a browser extension that reads every page and email to "help" with writing.</li>
+<li>A team pays for its own AI subscription on a company card, outside IT's view.</li>
+</ul>"""},
+            {"type": "cards", "eyebrow": "Shadow AI Risks", "h2": "Why Shadow AI Is a Problem", "items": [
+                {"title": "Data Leaves With No Agreement", "text": "Client, patient or employee data goes to a supplier you have no contract with, under terms that may allow it to be stored or used for training."},
+                {"title": "No Record for the Auditor", "text": "When a regulator, client or auditor asks what AI did with their data, nobody can answer, because nothing was logged."},
+                {"title": "Compliance Exposure", "text": "Privacy, healthcare and financial rules still apply when the tool is unofficial. The organization carries the risk either way."},
+                {"title": "Unchecked Output", "text": "AI answers go out to customers with no review, no record of the prompt and no way to trace a mistake back."},
+                {"title": "Spend Sprawl", "text": "Several teams pay for overlapping AI tools, and nobody can see the total or what it buys."},
+                {"title": "Lost Knowledge", "text": "Useful prompts and results live in personal accounts and leave when the person does."}]},
+            {"type": "compare", "eyebrow": "Shadow AI vs Shadow IT", "h2": "How Shadow AI Differs From Shadow IT",
+             "lede": "Shadow IT is any unapproved technology. Shadow AI is a faster, riskier kind of it.",
+             "cols": ["Shadow IT", "Shadow AI"], "rows": [
+                 ("What it is", "Unapproved apps, devices or cloud services", "Unapproved AI tools, models and assistants"),
+                 ("How fast it spreads", "Weeks or months", "Days: the tools are free and in the browser"),
+                 ("Main risk", "Data stored in the wrong place", "Data sent to a model, plus output nobody checked"),
+                 ("What it leaves behind", "Files and accounts", "Often nothing: prompts and answers vanish"),
+                 ("The fix", "Approved alternatives and access control", "An approved AI workspace with policy and an audit trail")]},
+            {"type": "prose", "id": "detect", "html": """
+<h2>How to Detect Shadow AI</h2>
+<p>Shadow AI detection usually combines a few signals. None of them is complete on its own:</p>
+<ul>
+<li><strong>Network and browser logs</strong> show traffic to known AI services.</li>
+<li><strong>SaaS and expense reviews</strong> show AI subscriptions paid on company cards.</li>
+<li><strong>Browser extension inventories</strong> show AI add-ons with access to pages and email.</li>
+<li><strong>A short, no-blame survey</strong> often finds more than any tool, because people will tell you what they use when they are not in trouble for it.</li>
+</ul>
+
+<h2 id="prevent">How to Prevent Shadow AI</h2>
+<p>Blocking AI rarely works. People switch to their phones and the problem goes further out of sight. What works is giving them something better than the tools they found on their own:</p>
+<ol>
+<li><strong>Offer an approved AI workspace</strong> that is as easy as the consumer tools, with the models people actually want.</li>
+<li><strong>Write rules by data, not by tool.</strong> Decide which kinds of data may go to which models, and let the system enforce it.</li>
+<li><strong>Record every use automatically,</strong> so nobody has to remember to document anything.</li>
+<li><strong>Publish an AI acceptable use policy</strong> that is short enough to read.</li>
+<li><strong>Review spend and usage monthly,</strong> and retire the tools the approved workspace replaced.</li>
+</ol>
+
+<h2 id="policy">What to Put in an AI Acceptable Use Policy</h2>
+<ul>
+<li><strong>Approved tools:</strong> where staff may use AI for work.</li>
+<li><strong>Data rules:</strong> what may never be entered into an unapproved tool, such as client, patient, financial or personal data.</li>
+<li><strong>Review:</strong> which AI output needs a human check before it goes to a customer.</li>
+<li><strong>Disclosure:</strong> when to say that AI helped produce something.</li>
+<li><strong>Records:</strong> how AI use is logged and who can see the log.</li>
+<li><strong>Exceptions:</strong> how to request a new tool or a one-off exception, and who approves it.</li>
+</ul>
+<p>A policy is only as good as the tooling behind it. If the approved option is harder than a free chatbot, shadow AI comes back.</p>"""},
+            {"type": "cards", "eyebrow": "How RenOS Helps", "h2": "Replace Shadow AI With Governed AI", "items": [
+                {"title": "One Approved Workspace", "text": "Chat, Builder and Agent modes across hundreds of models, so people have no reason to go elsewhere.", "href": "/product", "more": "See the product"},
+                {"title": "Rules by Data, Enforced", "text": "Policy routing checks data sensitivity, task and role before any model sees the work.", "href": "/llm-router", "more": "See LLM routing"},
+                {"title": "Every Session on Record", "text": "A tamper-evident audit trail written automatically, readable by a non-technical reviewer.", "href": "/product/audit-trail", "more": "See the audit trail"},
+                {"title": "One View for Admins", "text": "Sessions, spend and policy activity in one place, by team and user.", "href": "/product/admin", "more": "See the admin dashboard"},
+                {"title": "One Bill, With Caps", "text": "Credits across providers with caps per user and team, instead of scattered subscriptions.", "href": "/ai-cost-management", "more": "See AI cost management"},
+                {"title": "Sensitive Work Stays Local", "text": "Local models on your own hardware for work that must not leave the building.", "href": "/security", "more": "See security"}]},
+            {"type": "faq", "h2": "Shadow AI Questions", "items": [
+                ("What is shadow AI?", "Shadow AI is the use of AI tools at work that the organization has not approved and cannot see, such as consumer chatbots, personal AI accounts and AI browser extensions."),
+                ("What are the biggest shadow AI risks?", "Confidential data sent to suppliers with no agreement, no record of what AI did for auditors or regulators, unchecked output reaching customers, and spend spread across tools nobody tracks."),
+                ("Is shadow AI the same as shadow IT?", "Shadow AI is a type of shadow IT. It spreads faster, because the tools are free and in the browser, and it leaves less behind, because prompts and answers often aren't saved."),
+                ("Should we just block AI tools?", "Blocking alone tends to push use onto personal phones, where it is even harder to see. Pair any blocks with an approved AI workspace that is as easy to use."),
+                ("How does RenOS reduce shadow AI?", 'It gives your team one approved place to use AI, enforces your data rules before any model is called, and records every session automatically. Start with a <a href="/pilot">60-day pilot</a>.')]},
+            related_kw("/shadow-ai"),
         ],
         "cta": PILOT_CTA,
     })
