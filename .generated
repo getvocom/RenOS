@@ -39,6 +39,10 @@ resources.html
 product/credits.html
 login.html
 404.html
+ai-gateway.html
+llm-router.html
+token-routing.html
+ai-cost-management.html
 privacy.html
 sitemap.xml
 robots.txt

@@ -416,6 +416,10 @@ NAV = [
          [(t, h, d) for t, h, d in FEATURES]),
         ("Modes", [(t, h, d) for t, h, d in MODES] +
          [("Security and Trust", "/security", "Controls you can point to")]),
+        ("Learn", [("AI Gateway", "/ai-gateway", "One governed door to every model"),
+                   ("LLM Router", "/llm-router", "The right model for each task"),
+                   ("Token Routing Explained", "/token-routing", "LLM, semantic and MoE routing"),
+                   ("AI Cost Management", "/ai-cost-management", "Track, cap and cut token spend")]),
     ]),
     ("Governance", "/governance"),
     ("Solutions", [
@@ -433,7 +437,8 @@ NAV = [
 
 FOOTER = [
     ("Product", [("How It Works", "/product"), ("Governance", "/governance"), ("Security", "/security"),
-                 ("Pricing", "/pricing"), ("Vocom Credits", "/credits")]),
+                 ("Pricing", "/pricing"), ("Vocom Credits", "/credits"),
+                 ("AI Gateway", "/ai-gateway"), ("LLM Router", "/llm-router"), ("AI Cost Management", "/ai-cost-management")]),
     ("Solutions", [("Healthcare", "/industries/dental-groups"), ("Property Management", "/industries/property-management"),
                    ("Credit Unions", "/industries/credit-unions"), ("MSPs and IT Partners", "/industries/msps"),
                    ("All Solutions", "/solutions")]),
@@ -549,7 +554,7 @@ def pages():
              "timeline": TIMELINE},
             {"type": "cards", "eyebrow": "Capabilities", "h2": "Everything an Admin Needs, and Nothing Users Notice",
              "lede": "The wedge is governance. The rest makes it usable every day.", "items": [
-                 {"title": "Routing Under Policy", "text": "Rules by data sensitivity, task type and role, enforced before a task reaches any model.", "href": "/product/routing", "more": "See policy routing"},
+                 {"title": "LLM Routing Under Policy", "text": 'Rules by data sensitivity, task type and role, enforced before a task reaches any model. RenOS works as an <a href="/ai-gateway">AI gateway</a> for your whole team.', "href": "/llm-router", "more": "See LLM routing"},
                  {"title": "Automatic Audit Trail", "text": "Every governed task writes an entry. Nobody has to remember to document anything.", "href": "/product/audit-trail", "more": "See the audit trail"},
                  {"title": "Admin Oversight", "text": "One place to see sessions, cost and policy activity, and to change a rule that applies to the next task.", "href": "/product/admin", "more": "See the admin dashboard"},
                  {"title": "Hundreds of Models", "text": "Frontier and open models behind one interface, so you can switch suppliers without retraining your team.", "href": "/models", "more": "See supported models"},
@@ -563,6 +568,7 @@ def pages():
             {"type": "faq", "h2": "RenOS Frequently Asked Questions", "items": [
                 ("What is RenOS?", 'RenOS is an AI operating system for teams, and the governance layer for AI at work. It gives your people one workspace across many AI models, routes each task by your rules, explains every decision in plain language and writes an audit entry automatically. Read <a href="/ai-operating-system">what an AI operating system is</a>.'),
                 ("How is it different from a single AI assistant?", "An assistant answers questions. RenOS sits across every model your team uses and adds the policy layer, audit trail and admin view across all of them."),
+                ("Is RenOS an AI gateway or an LLM router?", 'Both. Every request passes one governed door, the <a href="/ai-gateway">AI gateway</a>, where the <a href="/llm-router">LLM router</a> picks an allowed model by your rules and logs the reason. Read <a href="/token-routing">token routing explained</a> for the background.'),
                 ("Which AI models does it work with?", 'Frontier and open models through one workspace, plus your own keys on Enterprise and local models on your own hardware. See <a href="/models">supported AI models</a>.'),
                 ("Where does our data go?", "You choose which models and suppliers each task may use, by data sensitivity, task type or role. Every choice is logged with its reason."),
                 ("Can it run in our own environment?", 'Yes. Private deployment runs RenOS on your own infrastructure with local models. See <a href="/security">security</a>.'),
@@ -707,8 +713,8 @@ def pages():
         "product-agents", h1_accent="Always Capped", hero_visual="workspace"))
 
     P.append(feature_page(
-        "/product/routing", "Policy Routing", "Policy Routing: Use Any AI Model by the Rules",
-        "Policy routing lets your team use any AI model under rules for data sensitivity, task type and role, enforced before a model is called. Book a pilot today.",
+        "/product/routing", "Policy Routing", "LLM Routing by Policy: Use Any AI Model by Your Rules",
+        "Policy-based LLM routing and model routing: use any AI model under rules for data sensitivity, task type and role, enforced before a model is called.",
         "Policy Routing", "Use Any Model.", "Different AI models are good at different things. RenOS lets your team run AI on any model you approve, and your rules decide which one each task uses.",
         [
             {"title": "Rules by Sensitivity, Task and Role", "text": "Set rules by data sensitivity, task type and user role. They run at routing time, before any model sees the task.",
@@ -720,10 +726,11 @@ def pages():
             {"title": "Route Profiles and Caps", "text": 'Pick Economy, Balanced, Max quality or Private. Monthly caps send alerts at 50, 80 and 100%, and routing downshifts to Economy at the cap. Track it in the <a href="/product/admin">admin dashboard</a>.',
              "visual": [("label", "ROUTE PROFILE"), ("kv", "Profile", "Balanced"), ("kv", "At the cap", "Downshift to Economy"), ("ok", "Choice logged with reason")]},
         ],
-        [{"title": "AI Audit Trail", "text": "Every routing decision lands in the record.", "href": "/product/audit-trail", "more": "See the audit trail"},
-         {"title": "Supported AI Models", "text": "Hundreds of models, one governed workspace.", "href": "/models", "more": "See supported models"},
-         {"title": "RenOS for Compliance", "text": "AI governance for compliance teams.", "href": "/teams/compliance", "more": "See the compliance page"}],
-        [("Can we really use any model?", "You can use any model your admin approves. Policy decides which one each task may use."),
+        [{"title": "LLM Router", "text": "Routing strategies and how to choose an LLM router.", "href": "/llm-router", "more": "See LLM routing"},
+         {"title": "AI Gateway", "text": "One governed door between your team and every model.", "href": "/ai-gateway", "more": "See the AI gateway"},
+         {"title": "AI Audit Trail", "text": "Every routing decision lands in the record.", "href": "/product/audit-trail", "more": "See the audit trail"}],
+        [("What is policy-based model routing?", 'Model routing where your rules, not just price or speed, decide which AI model handles each task. Read <a href="/token-routing">token routing explained</a> for other routing types.'),
+         ("Can we really use any model?", "You can use any model your admin approves. Policy decides which one each task may use."),
          ("Can people pick a model by hand?", "Yes. Auto is the default, and a manual choice is a governed override that's logged like everything else."),
          ("When are rules enforced?", "At routing time, before any model is called."),
          ("Why do different AI models matter?", "Models differ in strength and cost. Routing lets you match each task to the right one without asking people to choose.")],
@@ -868,7 +875,7 @@ def pages():
     P.append({
         "route": "/governance", "crumb": "Governance", "software": True, "software_name": "RenOS Governance",
         "title": "AI Governance Platform: A Record a Stranger Can Read",
-        "description": "RenOS is the AI governance layer for your team: plain-English policies tested before they go live, a tamper-evident audit trail and admin oversight.",
+        "description": "RenOS is an AI governance platform for teams: plain-English policies tested before they go live, a tamper-evident audit trail and admin oversight.",
         "hero": {"eyebrow": "The Governance Layer for AI at Work", "h1": "A Record a Stranger", "h1_accent": "Can Read.",
                  "lede": "Each task is one governed session: who ran it, on which model, under which policy, with what outcome. It writes itself, so nobody has to remember to document anything.",
                  "buttons": [("Book a Pilot", "/pilot"), ("Read the Security Overview", "/security", "ghost")]},
@@ -894,7 +901,8 @@ def pages():
                 ("What is a governed session?", "One task from request to accepted result: who ran it, on which model, under which policy, with what outcome, written as the work happens."),
                 ("Can a record be changed after the fact?", "Each record is chained to the one before it. Any change breaks the chain and shows up on verification."),
                 ("How are new rules tested?", "Every rule is linted and simulated against the last 30 days of sessions before it's published. Lint and simulation are deterministic; no model grades its own policy."),
-                ("How long are records kept?", "90 days on Pro, and a year or more with export on Enterprise.")]},
+                ("How long are records kept?", "90 days on Pro, and a year or more with export on Enterprise."),
+                ("What should AI governance software do?", 'Control which models see which data, record what happened in a form a reviewer can read, and cap spend. RenOS does all three through one <a href="/ai-gateway">AI gateway</a>, with <a href="/ai-cost-management">AI cost management</a> built in.')]},
         ],
         "cta": {"h2": "See the Record for Yourself", "text": "Book a pilot and open a governed session from your own workflow."},
     })
@@ -963,7 +971,8 @@ def pages():
                 ("What is a RenOS credit?", "One credit is one cent of model usage" + (", so 1 credit = $0.01" if SHOW_PRICES else "") + ". A task that costs 31 cents at the provider uses 31 credits."),
                 ("Do you mark up model usage?", "No. Credits are spent at each model's published rate. When a provider cuts prices, your cost drops the same day."),
                 ("Who supplies the credits?", "Credits are supplied through our carrier partner Vocom. You can also bring your own keys on Enterprise, or run local models at zero credit cost."),
-                ("Do credits expire?", "Pro's included credits pool across your team each month. Purchased credits stay valid for 12 months.")]},
+                ("Do credits expire?", "Pro's included credits pool across your team each month. Purchased credits stay valid for 12 months."),
+                ("How do we estimate AI token cost?", 'Use the <a href="/ai-cost-management#estimator">token cost estimator</a> with your own volumes and rates.')]},
         ],
         "cta": {"h2": "Start With Credits Included", "text": "Pilots come with a starter balance and caps already set."},
     })
@@ -1183,6 +1192,11 @@ def pages():
                 {"title": "What Is an AI Operating System?", "text": "How AI works across a team, and when you need one layer across every tool.", "href": "/ai-operating-system", "more": "Read the guide"},
                 {"title": "AI Tools for Teams", "text": "How one governed workspace replaces scattered AI tools.", "href": "/product", "more": "See the product"},
                 {"title": "Get Started With a Pilot", "text": "How to start AI with rules in place, in 60 days.", "href": "/pilot", "more": "See the pilot"}]},
+            {"type": "cards", "h2": "AI Routing and Cost Guides", "cols": 2, "items": [
+                {"title": "What Is Token Routing?", "text": "LLM, semantic, MoE and fallback routing explained.", "href": "/token-routing", "more": "Read the guide"},
+                {"title": "What Is an AI Gateway?", "text": "How an AI gateway differs from an API gateway.", "href": "/ai-gateway", "more": "Read more"},
+                {"title": "How to Choose an LLM Router", "text": "Routing strategies and a checklist for teams.", "href": "/llm-router", "more": "Read more"},
+                {"title": "AI Cost Management", "text": "How to reduce LLM costs, with a token cost estimator.", "href": "/ai-cost-management", "more": "Estimate your cost"}]},
             {"type": "cards", "h2": "Use AI by Team", "items": [
                 {"title": t["name"], "text": t["h1"] + ".", "href": f"/teams/{t['slug']}", "accent": t["accent"], "more": "Read more"} for t in TEAMS]},
             {"type": "chips", "h2": "Use AI by Industry", "items": [(i["name"], f"/industries/{i['slug']}") for i in INDUSTRIES]},
@@ -1251,6 +1265,193 @@ def pages():
                  "buttons": [("Go Home", "/"), ("Book a Pilot", "/pilot", "ghost")]},
         "sections": [], "cta": False,
     })
+    # ================= Keyword landing pages (Semrush research, Dec 2026) =================
+    related_kw = lambda skip: {"type": "cards", "h2": "Keep Reading", "items": [
+        c for c in [
+            {"title": "AI Gateway", "text": "One governed door between your team and every model.", "href": "/ai-gateway", "more": "See the AI gateway"},
+            {"title": "LLM Router", "text": "How RenOS picks the right model for each task.", "href": "/llm-router", "more": "See LLM routing"},
+            {"title": "Token Routing Explained", "text": "LLM, semantic, MoE and fallback routing in plain English.", "href": "/token-routing", "more": "Read the guide"},
+            {"title": "AI Cost Management", "text": "Track, cap and cut token spend, with a cost estimator.", "href": "/ai-cost-management", "more": "Estimate your cost"},
+        ] if c["href"] != skip][:3]}
+
+    # ---------------- AI gateway
+    P.append({
+        "route": "/ai-gateway", "crumb": "AI Gateway", "software": True, "software_name": "RenOS AI Gateway",
+        "title": "AI Gateway for Teams: One Governed Door to Every Model",
+        "description": "RenOS is an AI gateway and LLM gateway for teams: one door to every AI model, with policy routing, spend caps and an audit trail on every call.",
+        "hero": {"eyebrow": "AI Gateway · LLM Gateway", "h1": "An AI Gateway", "h1_accent": "Your Whole Team Can Use.",
+                 "lede": "Most AI gateways sit in front of developer code. RenOS puts the gateway in front of your people: every prompt passes one door, where policy picks the model, caps hold the spend and the record writes itself.",
+                 "buttons": [("Book a Pilot", "/pilot"), ("See LLM Routing", "/llm-router", "ghost")],
+                 "visual": {"shot": "ai-gateway", "fallback": "routing"}},
+        "sections": [
+            {"type": "prose", "id": "what-is-an-ai-gateway", "html": """
+<h2>What Is an AI Gateway?</h2>
+<p>An AI gateway, also called an LLM gateway, is a single control point between the people or apps that use AI and the models that answer them. Instead of every team wiring up its own model accounts, every request goes through one place that decides where it may go, how much it may spend and what gets recorded.</p>
+<p>A good AI gateway does four jobs: it <strong>routes</strong> each request to an allowed model, it <strong>enforces policy</strong> before data leaves, it <strong>meters tokens and cost</strong> per call, and it <strong>logs</strong> what happened so someone can answer for it later.</p>"""},
+            {"type": "cards", "eyebrow": "What the RenOS Gateway Does", "h2": "Four Jobs, One Door", "cols": 2, "items": [
+                {"title": "Routes Every Request", "text": 'Rules by data sensitivity, task type and role choose the model before anything is sent. See <a href="/llm-router">how LLM routing works</a>.'},
+                {"title": "Enforces Policy First", "text": 'Confidential work only reaches models your admin approved, including <a href="/security">local models</a> on your own hardware.'},
+                {"title": "Meters Tokens and Cost", "text": 'Every call is metered and receipted, with caps per user, team and agent run. See <a href="/ai-cost-management">AI cost management</a>.'},
+                {"title": "Logs Everything", "text": 'Each request becomes a governed session in a tamper-evident <a href="/product/audit-trail">AI audit trail</a>.'}]},
+            {"type": "compare", "eyebrow": "AI Gateway vs API Gateway", "h2": "How an AI Gateway Differs From an API Gateway",
+             "lede": "An API gateway manages traffic to your services. An AI gateway understands prompts, models and tokens.",
+             "cols": ["API Gateway", "AI Gateway (RenOS)"], "rows": [
+                 ("Unit it manages", "Requests", "Prompts, tokens and model calls"),
+                 ("Routing decision", "By path or host", "By data sensitivity, task type, role and cost profile"),
+                 ("Rate limits", "Requests per second", "Spend caps per user, team and agent run"),
+                 ("Data checks", None, "Policy runs before any model sees the task"),
+                 ("Record", "Access logs", "Plain-language session record with the routing reason"),
+                 ("Who uses it", "Developers", "Your whole team, plus admins and compliance")]},
+            {"type": "cards", "eyebrow": "Enterprise AI Gateway", "h2": "Built for Teams Who Answer for AI Use", "items": [
+                {"title": "Secure by Default", "text": "Bring your own keys, stored encrypted and never placed in prompts, or keep sensitive work on local models."},
+                {"title": "One Interface, Hundreds of Models", "text": 'Switch suppliers without retraining anyone. See <a href="/models">supported AI models</a>.'},
+                {"title": "Admin Oversight", "text": 'Sessions, spend and policy activity in one <a href="/product/admin">admin dashboard</a>.'}]},
+            {"type": "faq", "h2": "AI Gateway Questions", "items": [
+                ("What is an AI gateway?", "A single control point between the people or apps using AI and the models they call. It routes each request, enforces policy, meters cost and logs what happened."),
+                ("Is an LLM gateway the same as an AI gateway?", "Mostly, yes. LLM gateway is the term developers use for the same idea: one layer in front of many large language models."),
+                ("How is RenOS different from a developer AI gateway?", "Developer gateways sit in front of code. RenOS is a gateway your whole team uses through Chat, Builder and Agent modes, with the same routing, caps and audit trail behind every request."),
+                ("Can we keep data off third-party models?", "Yes. Policy can require approved or local models for sensitive work, and every routing decision is logged with its reason."),
+                ("How do we try it?", 'Start with a <a href="/pilot">60-day pilot</a>: one team, one real workflow.')]},
+            related_kw("/ai-gateway"),
+        ],
+        "cta": PILOT_CTA,
+    })
+
+    # ---------------- LLM router
+    P.append({
+        "route": "/llm-router", "crumb": "LLM Router", "software": True, "software_name": "RenOS LLM Router",
+        "title": "LLM Router: Route Every Task to the Right AI Model",
+        "description": "RenOS is an LLM router for teams: model routing by data sensitivity, task, role and cost profile, with a plain-language reason for every choice.",
+        "hero": {"eyebrow": "LLM Routing · Model Routing", "h1": "An LLM Router That", "h1_accent": "Explains Every Choice.",
+                 "lede": "Different AI models are good at different things, at very different prices. RenOS routes each task to the right model under your rules, and tells you why in a sentence anyone can read.",
+                 "buttons": [("Book a Pilot", "/pilot"), ("See Policy Routing", "/product/routing", "ghost")],
+                 "visual": {"shot": "llm-router", "fallback": "task"}},
+        "sections": [
+            {"type": "rows", "eyebrow": "How Routing Decides", "h2": "What the RenOS LLM Router Checks", "items": [
+                {"title": "1. What Kind of Data Is This?", "text": "Sensitivity comes first. Confidential client, patient or tenant data can only go to models your policy approves, or to local models.",
+                 "visual": [("label", "DATA CHECK"), ("kv", "Detected", "Tenant data"), ("kv", "Class", "Confidential"), ("ok", "Approved models only")]},
+                {"title": "2. What Is the Task, and Who Is Asking?", "text": "Rules by task type and role narrow the list. Locked models show the rule that blocked them.",
+                 "visual": "routing"},
+                {"title": "3. Which Cost Profile Applies?", "text": 'Economy, Balanced, Max quality or Private. At a budget cap, routing downshifts to Economy automatically. See <a href="/ai-cost-management">AI cost management</a>.',
+                 "visual": [("label", "ROUTE PROFILE"), ("kv", "Profile", "Balanced"), ("kv", "At the cap", "Downshift to Economy"), ("ok", "Choice logged with reason")]},
+                {"title": "4. Write the Reason Down", "text": 'Every routing decision lands in the <a href="/product/audit-trail">audit trail</a> with a plain-language rationale.',
+                 "visual": [("label", "ROUTING RATIONALE"), ("note", "Contains tenant data, so policy sent this to an approved model.")]}]},
+            {"type": "cards", "eyebrow": "Routing Strategies", "h2": "Common LLM Routing Strategies",
+             "lede": 'RenOS leads with policy routing. For the wider picture, read <a href="/token-routing">token routing explained</a>.', "items": [
+                 {"title": "Rule-Based Routing", "text": "Fixed rules by data, task and role. Predictable and easy to audit. This is the core of RenOS."},
+                 {"title": "Semantic Routing", "text": "Classifies the intent of a prompt, then sends it to the model or tool best suited to that intent."},
+                 {"title": "Cost-Based Routing", "text": "Simple tasks go to small, cheap models; hard ones go to frontier models. RenOS does this through route profiles."},
+                 {"title": "Fallback Routing", "text": "Sends a request to a backup model when the first choice is down or throttled."},
+                 {"title": "Load Balancing", "text": "Spreads token throughput across keys, regions or providers to stay under rate limits."},
+                 {"title": "Manual Override", "text": "A person picks the model. In RenOS this is a governed override, logged like everything else."}]},
+            {"type": "prose", "id": "choose", "html": """
+<h2>How to Choose the Best LLM Router for a Team</h2>
+<ul>
+<li><strong>Does policy run before the model call?</strong> If rules only run afterwards, sensitive data has already left.</li>
+<li><strong>Can a non-technical reviewer read the routing reason?</strong> If not, someone will have to explain every decision by hand.</li>
+<li><strong>Are costs capped, not just reported?</strong> Caps per user, team and agent run stop a surprise bill before it happens.</li>
+<li><strong>Can you add or swap models without retraining people?</strong> One interface across many models keeps your options open.</li>
+<li><strong>Can sensitive work stay on your own hardware?</strong> Local models matter for regulated teams.</li>
+</ul>"""},
+            {"type": "faq", "h2": "LLM Routing Questions", "items": [
+                ("What is LLM routing?", "LLM routing, or model routing, is choosing which large language model handles each request, based on rules such as data sensitivity, task type, cost and quality."),
+                ("What does an LLM router do?", "It sits between the user and the models, inspects each request, picks an allowed model and records the choice. RenOS also explains the choice in plain language."),
+                ("Does routing save money?", "Yes. Sending simple work to smaller models and reserving frontier models for hard tasks is one of the biggest levers on AI cost."),
+                ("Can people still choose a model themselves?", "Yes. Auto is the default, and a manual choice is a governed override that is logged."),
+                ("Is AI model routing the same as token routing?", 'They overlap. Token routing is the broader term; see <a href="/token-routing">token routing explained</a>.')]},
+            related_kw("/llm-router"),
+        ],
+        "cta": PILOT_CTA,
+    })
+
+    # ---------------- Token routing guide
+    P.append({
+        "route": "/token-routing", "crumb": "Token Routing Explained",
+        "title": "What Is Token Routing? LLM, Semantic and MoE Routing",
+        "description": "Token routing explained: LLM and model routing, semantic routing, mixture of experts (MoE) routing, fallback, AI load balancing and token rate limits.",
+        "hero": {"eyebrow": "Guide", "h1": "What Is Token Routing?",
+                 "lede": "Token routing means deciding where AI work goes: which model, which expert, which endpoint. The term covers several different ideas. This guide explains each one in plain English."},
+        "sections": [
+            {"type": "toc", "tight": True, "items": [
+                ("definition", "Token Routing in One Paragraph"), ("llm-routing", "LLM Routing and Model Routing"),
+                ("semantic", "Semantic Routing"), ("moe", "Mixture of Experts (MoE) Routing"),
+                ("prompt", "Prompt Routing and Query Routing"), ("gateway", "Inference Routing and AI Gateways"),
+                ("load", "AI Load Balancing and Fallback"), ("rate", "Token-Based Rate Limiting"),
+                ("orchestration", "Multi-Model Orchestration"), ("networking", "Token Ring and Network Routing"),
+                ("renos", "Where RenOS Fits")]},
+            {"type": "prose", "html": """
+<h2 id="definition">Token Routing in One Paragraph</h2>
+<p>AI models read and write text as tokens, small pieces of words. Token routing is the practice of directing those tokens, or the requests that carry them, to the right place. At the application level that means choosing a model for each prompt. Inside a model it means sending each token to the right expert sub-network. At the infrastructure level it means spreading traffic across endpoints, keys and providers.</p>
+
+<h2 id="llm-routing">LLM Routing and Model Routing</h2>
+<p>LLM routing, also called model routing or AI model routing, sends each request to the model best suited to it. Simple questions go to a small, cheap model. Hard reasoning or sensitive work goes to a frontier or approved model. An LLM router makes that choice automatically, usually based on rules, a classifier or both.</p>
+<p>For teams, the most important rule is often not quality or price but data: which models may see this information at all. See <a href="/llm-router">how the RenOS LLM router works</a>.</p>
+
+<h2 id="semantic">Semantic Routing</h2>
+<p>Semantic routing uses embeddings and intent classification to understand what a prompt is about before any large model processes it. A semantic router can send a billing question to one pipeline, a coding question to another and a request for a policy document to a search tool.</p>
+
+<h2 id="moe">Mixture of Experts (MoE) Routing</h2>
+<p>Mixture of experts routing happens inside a single model. A small gating network looks at each token and sends it to a few specialist sub-networks, called experts, instead of the whole model. That lets very large models run faster and cheaper, because only part of the model works on each token. MoE routing is a model design choice; teams using AI do not control it directly.</p>
+
+<h2 id="prompt">Prompt Routing and Query Routing</h2>
+<p>Prompt routing, or query routing, directs an incoming user prompt to a specialized pipeline, agent or knowledge source. It is common in support desks and internal assistants, where different questions need different tools behind the same chat box.</p>
+
+<h2 id="gateway">Inference Routing and AI Gateways</h2>
+<p>Inference routing manages traffic across model endpoints and cloud providers. It usually lives in an <a href="/ai-gateway">AI gateway</a> or LLM gateway: one control point that every request passes through, where routing, policy, metering and logging happen together.</p>
+
+<h2 id="load">AI Load Balancing and Fallback</h2>
+<p>AI load balancing spreads token throughput across several API keys, regions or providers so no single one hits its rate limit. Model fallback, or failover routing, automatically resends a request to a backup model when the first choice is down or throttled. Together they keep AI features available when one provider has a bad day.</p>
+
+<h2 id="rate">Token-Based Rate Limiting</h2>
+<p>Traditional rate limits count requests. Token-based rate limiting counts tokens, which tracks cost and load far more accurately, since one long request can cost more than a hundred short ones. Spend caps per user or team are the business version of the same idea. See <a href="/ai-cost-management">AI cost management</a>.</p>
+
+<h2 id="orchestration">Multi-Model Orchestration</h2>
+<p>Multi-model orchestration, or LLM orchestration, manages workflows that call several models in sequence or side by side: one drafts, another checks, a third summarizes. Each step can be routed separately. In RenOS, <a href="/product/agents">Agent mode</a> runs several models or agents at once, with policy applied to each.</p>
+
+<h2 id="networking">Token Ring and Network Routing</h2>
+<p>Outside AI, token routing can also refer to legacy networking. Token Ring was an older local network design in which a token passed between machines to control who could send data, and source-route bridging decided the path across rings. Modern networks use packet switching and label switching (MPLS) instead. If that is what you are researching, this guide is about AI, not networking.</p>
+
+<h2 id="renos">Where RenOS Fits</h2>
+<p>RenOS works at the application layer. It is an <a href="/ai-gateway">AI gateway</a> and <a href="/llm-router">LLM router</a> for teams: every task is routed by your rules for data sensitivity, task type, role and cost, every choice comes with a plain-language reason, and every session lands in a tamper-evident <a href="/product/audit-trail">audit trail</a>. <a href="/pilot">Book a 60-day pilot</a> to see it on your own work.</p>
+"""},
+            {"type": "faq", "h2": "Token Routing Questions", "items": [
+                ("What is token routing in AI?", "Directing AI work to the right place: choosing a model for each prompt, sending tokens to experts inside a model, or spreading traffic across endpoints and providers."),
+                ("What is the difference between LLM routing and MoE routing?", "LLM routing chooses between whole models for each request. MoE routing happens inside one model, sending each token to a few expert sub-networks."),
+                ("What is semantic routing?", "Routing based on the meaning of a prompt, using embeddings and intent classification, before a large model processes it."),
+                ("Why does token routing matter for cost?", "Models differ widely in price per token. Routing simple work to smaller models and capping spend by tokens are the biggest levers on an AI bill.")]},
+            related_kw("/token-routing"),
+        ],
+        "cta": PILOT_CTA,
+    })
+
+    # ---------------- AI cost management
+    P.append({
+        "route": "/ai-cost-management", "crumb": "AI Cost Management", "software": True, "software_name": "RenOS AI Cost Management",
+        "title": "AI Cost Management: Track, Cap and Cut Token Spend",
+        "description": "AI cost management for teams: see token cost per call, cap AI spend per user and team, and cut LLM costs with routing. Try the free token cost estimator.",
+        "hero": {"eyebrow": "AI Spend Management", "h1": "AI Cost Management", "h1_accent": "That Acts Before the Bill.",
+                 "lede": "Token prices vary widely between models, and AI bills grow quietly. RenOS meters every call, caps spend per user, team and agent run, and routes simple work to cheaper models automatically.",
+                 "buttons": [("Estimate Your Cost", "#estimator"), ("See Credits", "/credits", "ghost")],
+                 "visual": {"shot": "ai-cost-management", "fallback": "receipt"}},
+        "sections": [
+            {"type": "prose", "id": "estimator", "html": ESTIMATOR_HTML},
+            {"type": "cards", "eyebrow": "Three Levers", "h2": "How to Reduce LLM Costs", "items": [
+                {"title": "Route by Task", "text": 'Send simple work to small models and save frontier models for hard tasks. See <a href="/llm-router">LLM routing</a>.'},
+                {"title": "Cap, Don\'t Just Report", "text": "Monthly caps per org, team and user with alerts at 50, 80 and 100%, and automatic downshift to Economy at the cap."},
+                {"title": "Pay Provider Rates", "text": 'RenOS Credits spend at each model\'s published rate with no markup, or bring your own keys. See <a href="/credits">RenOS Credits</a>.'}]},
+            {"type": "split", "eyebrow": "Every Call, Accounted For", "h2": "Token Cost Next to the Work It Paid For",
+             "lede": 'Each receipt links tokens and cost to the session, the policy and the person. Finance sees spend by team; compliance sees the same record in the <a href="/product/audit-trail">audit trail</a>.',
+             "visual": "receipt"},
+            {"type": "faq", "h2": "AI Cost Questions", "items": [
+                ("How is AI token cost calculated?", "Providers charge per million input tokens and per million output tokens, at different rates. Cost per task is input tokens times the input rate plus output tokens times the output rate."),
+                ("What is AI spend management?", "Tracking, budgeting and capping what a team spends on AI models, by user, team and project, ideally before the invoice arrives."),
+                ("How much can routing save?", "It depends on your mix of tasks. Use the estimator above with your own volumes and rates to see the effect of moving routine work to a cheaper model."),
+                ("Can agents run up a large bill?", "Not in RenOS. Agent tasks and crews always carry a hard ceiling, so a runaway job cannot spend your month.")]},
+            related_kw("/ai-cost-management"),
+        ],
+        "cta": PILOT_CTA,
+    })
+
     # ---------------- Privacy policy
     P.append({
         "route": "/privacy", "crumb": "Privacy Policy",
@@ -1399,4 +1600,28 @@ PRIVACY_HTML = '''
 
 <h2 id="contact-us">Contact Us</h2>
 <p>For privacy questions or requests, reach Ren Group through our <a href="/contact">contact page</a>. Tell us what you are asking for, and we will reply within 30 days.</p>
+'''
+
+
+ESTIMATOR_HTML = '''
+<h2>Token Cost Estimator</h2>
+<p>Enter your own volumes and your provider's published rates to estimate monthly AI spend, and what routing routine work to a cheaper model could save. Defaults are examples only.</p>
+<form class="card estimator" data-estimator onsubmit="return false">
+<div class="form-grid">
+<div class="field"><label for="est-tasks">Tasks per month</label><input id="est-tasks" name="tasks" type="number" min="0" step="100" value="5000" inputmode="numeric"></div>
+<div class="field"><label for="est-share">Share routable to an economy model (%)</label><input id="est-share" name="share" type="number" min="0" max="100" step="5" value="60" inputmode="numeric"></div>
+<div class="field"><label for="est-in">Input tokens per task</label><input id="est-in" name="tin" type="number" min="0" step="100" value="2000" inputmode="numeric"></div>
+<div class="field"><label for="est-out">Output tokens per task</label><input id="est-out" name="tout" type="number" min="0" step="100" value="600" inputmode="numeric"></div>
+<div class="field"><label for="est-pin">Main model: $ per 1M input tokens</label><input id="est-pin" name="pin" type="number" min="0" step="0.01" value="3.00" inputmode="decimal"></div>
+<div class="field"><label for="est-pout">Main model: $ per 1M output tokens</label><input id="est-pout" name="pout" type="number" min="0" step="0.01" value="15.00" inputmode="decimal"></div>
+<div class="field"><label for="est-ein">Economy model: $ per 1M input tokens</label><input id="est-ein" name="ein" type="number" min="0" step="0.01" value="0.25" inputmode="decimal"></div>
+<div class="field"><label for="est-eout">Economy model: $ per 1M output tokens</label><input id="est-eout" name="eout" type="number" min="0" step="0.01" value="1.25" inputmode="decimal"></div>
+</div>
+<div class="estimator-out" aria-live="polite">
+<div><p class="stat-label">All on the main model</p><p class="stat-num" data-out="base">$0</p></div>
+<div><p class="stat-label">With routing</p><p class="stat-num" data-out="routed">$0</p></div>
+<div><p class="stat-label">Estimated saving</p><p class="stat-num" data-out="save">$0</p></div>
+</div>
+<p class="section-foot">Estimates per month, before any plan fees. Actual cost depends on the models and rates your policy allows.</p>
+</form>
 '''

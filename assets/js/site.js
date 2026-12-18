@@ -142,4 +142,23 @@
       el.addEventListener('click', showConsent);
     });
   }
+  // ---- Token cost estimator (/ai-cost-management)
+  Array.prototype.forEach.call(document.querySelectorAll('[data-estimator]'), function (f) {
+    var money = function (n) {
+      return '$' + (n >= 100 ? Math.round(n).toLocaleString('en-US') : n.toFixed(2));
+    };
+    var calc = function () {
+      var v = function (name) { var n = parseFloat(f.elements[name].value); return isFinite(n) && n > 0 ? n : 0; };
+      var tasks = v('tasks'), share = Math.min(v('share'), 100) / 100;
+      var per = function (pin, pout) { return (v('tin') * pin + v('tout') * pout) / 1e6; };
+      var main = per(v('pin'), v('pout')), eco = per(v('ein'), v('eout'));
+      var base = tasks * main, routed = tasks * ((1 - share) * main + share * eco);
+      f.querySelector('[data-out="base"]').textContent = money(base);
+      f.querySelector('[data-out="routed"]').textContent = money(routed);
+      var save = base - routed;
+      f.querySelector('[data-out="save"]').textContent = money(Math.max(save, 0)) + (base > 0 ? ' (' + Math.round(Math.max(save, 0) / base * 100) + '%)' : '');
+    };
+    f.addEventListener('input', calc);
+    calc();
+  });
 })();
